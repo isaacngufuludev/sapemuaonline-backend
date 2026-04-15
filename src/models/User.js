@@ -46,14 +46,22 @@ export default class User extends Model {
         },
 
         tipo: {
-          type: Sequelize.ENUM('aluno', 'professor', 'gestor'),
+          type: Sequelize.ENUM('aluno', 'professor', 'gestor', 'encarregado'),
           allowNull: false
         },
 
         ativo: {
           type: Sequelize.BOOLEAN,
           defaultValue: true
-        }
+        },
+        password_reset_token: {
+          type: Sequelize.STRING,
+          allowNull: true
+        },
+        password_reset_expires: {
+          type: Sequelize.DATE,
+          allowNull: true
+        },
       },
       {
         sequelize,

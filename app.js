@@ -1,4 +1,7 @@
 import dotenv from 'dotenv';
+import { resolve } from 'path';
+
+
 
 dotenv.config();
 
@@ -15,6 +18,13 @@ import taskRoutes from './src/routes/taskRoutes.js';
 import submissionsRoutes from './src/routes/submissionsRoutes.js';
 import gradeRoutes from './src/routes/gradeRoutes.js';
 import messageRoutes from './src/routes/messageRoutes.js';
+import guardianRoutes from './src/routes/guardianRoutes.js';
+import classRoutes from './src/routes/classRoutes.js';
+import scheduleRoutes from './src/routes/scheduleRoutes.js';
+import attendanceRoutes from './src/routes/attendanceRoutes.js';
+import tokenRoutes from './src/routes/tokenRoutes.js';
+import passwordResetRoutes from './src/routes/passwordResetRoutes.js';
+
 
 
 
@@ -28,6 +38,7 @@ class App {
   middlewares() {
     this.app.use(express.urlencoded({ extended: true }));
     this.app.use(express.json());
+    this.app.use(express.static(resolve(__dirname, 'uploads')));
   }
 
   routes() {
@@ -40,6 +51,12 @@ class App {
     this.app.use('/submissions', submissionsRoutes);
     this.app.use('/grades', gradeRoutes);
     this.app.use('/messages', messageRoutes);
+    this.app.use('/guardians', guardianRoutes);
+    this.app.use('/classes', classRoutes);
+    this.app.use('/schedules', scheduleRoutes);
+    this.app.use('/attendances', attendanceRoutes);
+    this.app.use('/tokens', tokenRoutes);
+    this.app.use('/passwords', passwordResetRoutes);
 
   }
 }

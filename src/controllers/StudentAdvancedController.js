@@ -5,6 +5,7 @@ import Teacher from '../models/Teacher.js';
 import { Sequelize } from 'sequelize';
 import User from '../models/User.js';
 
+
 class StudentAdvancedController {
 
   // 🔹 Notas do aluno
@@ -103,6 +104,48 @@ class StudentAdvancedController {
       });
     }
   }
+
+  // 🔹 Submissões do aluno
+  async submissions(req, res) {
+    try {
+      const { studentId } = req.params;
+
+      const submissions = await Submission.findAll({
+        where: { student_id: studentId },
+        include: [
+          {
+            model: Task,
+            as: 'task'
+          },
+          {
+            model: Grade,
+            as: 'grade',
+            required: false
+          }
+        ]
+      });
+
+      if (submissions.length === 0) {
+        return res.json({
+          message: 'Nenhuma submissão encontrada para este aluno',
+          data: []
+        });
+      }
+
+      return res.json({
+        total: submissions.length,
+        data: submissions
+      });
+
+    } catch (error) {
+      return res.status(500).json({
+        error: 'Erro ao listar submissões',
+        details: error.message
+      });
+    }
+  }
+
+
 }
 
 export default new StudentAdvancedController();

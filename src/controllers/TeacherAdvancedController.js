@@ -80,12 +80,24 @@ class TeacherAdvancedController {
           },
           {
             model: Grade,
-            as: 'grade'
+            as: 'grade',
+            required: true // 🔥 garante que só venha avaliadas
           }
         ]
       });
 
-      return res.json(submissions);
+      if (submissions.length === 0) {
+        return res.json({
+          message: 'Não existem submissões avaliadas para este professor',
+          data: []
+        });
+      }
+
+      return res.json({
+        total: submissions.length,
+        data: submissions
+      });
+
     } catch (error) {
       return res.status(500).json({
         error: 'Erro ao listar submissões avaliadas',
@@ -106,14 +118,33 @@ class TeacherAdvancedController {
             model: Submission,
             as: 'submission',
             include: [
-              { model: Student, as: 'student' },
-              { model: Task, as: 'task' }
+              {
+                model: Student,
+                as: 'student'
+              },
+              {
+                model: Task,
+                as: 'task',
+                required: true
+              }
             ]
           }
         ]
       });
 
-      return res.json(grades);
+      // ✅ REGRA DE NEGÓCIO
+      if (grades.length === 0) {
+        return res.json({
+          message: 'Este professor ainda não lançou nenhuma nota',
+          data: []
+        });
+      }
+
+      return res.json({
+        total: grades.length,
+        data: grades
+      });
+
     } catch (error) {
       return res.status(500).json({
         error: 'Erro ao listar notas do professor',
