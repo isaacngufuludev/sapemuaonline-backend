@@ -1,5 +1,5 @@
-import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+import jwt from "jsonwebtoken";
+import User from "../models/User.js";
 
 class TokenController {
   /**
@@ -9,10 +9,10 @@ class TokenController {
   async store(req, res) {
     try {
       const { email, senha } = req.body;
-
+      console.log(email, senha);
       if (!email || !senha) {
         return res.status(400).json({
-          error: 'Email e senha são obrigatórios'
+          error: "Email e senha são obrigatórios",
         });
       }
 
@@ -21,14 +21,14 @@ class TokenController {
 
       if (!user) {
         return res.status(401).json({
-          error: 'Usuário não encontrado'
+          error: "Usuário não encontrado",
         });
       }
 
       // Verifica se está ativo
       if (!user.ativo) {
         return res.status(403).json({
-          error: 'Usuário inativo. Contacte a administração.'
+          error: "Usuário inativo. Contacte a administração.",
         });
       }
 
@@ -37,7 +37,7 @@ class TokenController {
 
       if (!passwordValid) {
         return res.status(401).json({
-          error: 'Senha inválida'
+          error: "Senha inválida",
         });
       }
 
@@ -46,12 +46,12 @@ class TokenController {
         {
           id: user.id,
           email: user.email,
-          tipo: user.tipo // 👈 Perfil do usuário dentro do token
+          tipo: user.tipo, // 👈 Perfil do usuário dentro do token
         },
         process.env.TOKEN_SECRET,
         {
-          expiresIn: process.env.TOKEN_EXPIRATION
-        }
+          expiresIn: process.env.TOKEN_EXPIRATION,
+        },
       );
 
       return res.json({
@@ -60,13 +60,12 @@ class TokenController {
           id: user.id,
           nome: user.nome,
           email: user.email,
-          tipo: user.tipo
-        }
+          tipo: user.tipo,
+        },
       });
-
     } catch (error) {
       return res.status(500).json({
-        error: 'Erro ao gerar token'
+        error: "Erro ao gerar token",
       });
     }
   }

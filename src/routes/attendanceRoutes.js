@@ -1,56 +1,56 @@
-import { Router } from 'express';
-import AttendanceController from '../controllers/AttendanceController.js';
-import authMiddleware from '../middlewares/authMiddleware.js';
-import roleMiddleware from '../middlewares/roleMiddleware.js';
+import { Router } from "express";
+import AttendanceController from "../controllers/AttendanceController.js";
+import authMiddleware from "../middlewares/authMiddleware.js";
+import roleMiddleware from "../middlewares/roleMiddleware.js";
 
 const router = new Router();
 
 // 🔐 Criar presença → professor ou gestor
 router.post(
-  '/',
+  "/",
   authMiddleware,
-  roleMiddleware('professor', 'gestor'),
-  AttendanceController.store
+  roleMiddleware("professor", "gestor"),
+  AttendanceController.store,
 );
 
 // 🔐 Criar em massa → professor ou gestor
 router.post(
-  '/bulk',
+  "/bulk",
   authMiddleware,
-  roleMiddleware('professor', 'gestor'),
-  AttendanceController.bulkCreate
+  roleMiddleware("professor", "gestor"),
+  AttendanceController.bulkCreate,
 );
 
 // 🔐 Listar todas → só gestor
 router.get(
-  '/',
+  "/",
   authMiddleware,
-  roleMiddleware('gestor'),
-  AttendanceController.index
+  roleMiddleware("gestor"),
+  AttendanceController.index,
 );
 
 // 🔐 Buscar por ID → professor ou gestor
 router.get(
-  '/:id',
+  "/:id",
   authMiddleware,
-  roleMiddleware('professor', 'gestor'),
-  AttendanceController.show
+  roleMiddleware("professor", "gestor"),
+  AttendanceController.show,
 );
 
 // 🔐 Atualizar → professor ou gestor
 router.put(
-  '/:id',
+  "/:id",
   authMiddleware,
-  roleMiddleware('professor', 'gestor'),
-  AttendanceController.update
+  roleMiddleware("professor", "gestor"),
+  AttendanceController.update,
 );
 
 // 🔐 Remover → só gestor
 router.delete(
-  '/:id',
+  "/:id",
   authMiddleware,
-  roleMiddleware('gestor'),
-  AttendanceController.delete
+  roleMiddleware("gestor"),
+  AttendanceController.delete,
 );
 
 export default router;

@@ -1,5 +1,5 @@
-import User from '../models/User';
-import Teacher from '../models/Teacher';
+import User from "../models/User";
+import Teacher from "../models/Teacher";
 
 class TeacherController {
   /**
@@ -13,16 +13,21 @@ class TeacherController {
       // Verifica se o usuário existe e é do tipo professor
       const user = await User.findByPk(user_id);
       if (!user) {
-        return res.status(404).json({ error: 'Usuário não encontrado' });
+        return res.status(404).json({ error: "Usuário não encontrado" });
       }
-      if (user.tipo !== 'professor') {
-        return res.status(400).json({ error: 'Só é possível criar Teacher para usuários do tipo professor' });
+      if (user.tipo !== "professor") {
+        return res
+          .status(400)
+          .json({
+            error:
+              "Só é possível criar Teacher para usuários do tipo professor",
+          });
       }
 
       const teacher = await Teacher.create({
         user_id,
         departamento,
-        disciplina
+        disciplina,
       });
 
       return res.status(201).json(teacher);
@@ -40,14 +45,14 @@ class TeacherController {
       const teachers = await Teacher.findAll({
         include: {
           model: User,
-          as: 'user',
-          attributes: ['id', 'nome', 'email']
-        }
+          as: "user",
+          attributes: ["id", "nome", "email"],
+        },
       });
 
       return res.json(teachers);
     } catch (error) {
-      return res.status(500).json({ error: 'Erro ao listar professores' });
+      return res.status(500).json({ error: "Erro ao listar professores" });
     }
   }
 
@@ -62,18 +67,18 @@ class TeacherController {
       const teacher = await Teacher.findByPk(id, {
         include: {
           model: User,
-          as: 'user',
-          attributes: ['id', 'nome', 'email']
-        }
+          as: "user",
+          attributes: ["id", "nome", "email"],
+        },
       });
 
       if (!teacher) {
-        return res.status(404).json({ error: 'Professor não encontrado' });
+        return res.status(404).json({ error: "Professor não encontrado" });
       }
 
       return res.json(teacher);
     } catch (error) {
-      return res.status(500).json({ error: 'Erro ao buscar professor' });
+      return res.status(500).json({ error: "Erro ao buscar professor" });
     }
   }
 
@@ -88,7 +93,7 @@ class TeacherController {
 
       const teacher = await Teacher.findByPk(id);
       if (!teacher) {
-        return res.status(404).json({ error: 'Professor não encontrado' });
+        return res.status(404).json({ error: "Professor não encontrado" });
       }
 
       await teacher.update({ departamento, disciplina, ativo });
@@ -109,14 +114,14 @@ class TeacherController {
 
       const teacher = await Teacher.findByPk(id);
       if (!teacher) {
-        return res.status(404).json({ error: 'Professor não encontrado' });
+        return res.status(404).json({ error: "Professor não encontrado" });
       }
 
       await teacher.destroy();
 
-      return res.json({ message: 'Professor removido com sucesso' });
+      return res.json({ message: "Professor removido com sucesso" });
     } catch (error) {
-      return res.status(500).json({ error: 'Erro ao remover professor' });
+      return res.status(500).json({ error: "Erro ao remover professor" });
     }
   }
 }
